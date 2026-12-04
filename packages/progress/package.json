@@ -32,6 +32,7 @@
     "@qui-cli/plugin": "workspace:*",
     "@tsconfig/node-lts": "catalog:prod",
     "@types/cli-progress": "^3.11.6",
+    "@types/node": "catalog:prod",
     "commit-and-tag-version": "catalog:prod",
     "del-cli": "catalog:prod",
     "npm-run-all": "catalog:prod",

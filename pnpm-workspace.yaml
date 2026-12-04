@@ -40,3 +40,6 @@ catalogs:
     '@qui-cli/plugin': '>=3'
     '@qui-cli/root': '>=3'
     '@qui-cli/shell': '>=3'
+permissions:
+  dotenv:
+    skills: false
