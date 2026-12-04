@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.1.3](https://github.com/battis/qui-cli/compare/root/3.1.2...root/3.1.3) (2026-12-04)
+
+### Bug Fixes
+
+* bump dependencies ([2c9339c](https://github.com/battis/qui-cli/commit/2c9339c52490d4b4c08a15c1d98961078f5a7e4b))
 ## [3.1.2](https://github.com/battis/qui-cli/compare/root/3.1.1...root/3.1.2) (2026-08-01)
 
 ### Bug Fixes
