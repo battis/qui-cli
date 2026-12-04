@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.1.2](https://github.com/battis/qui-cli/compare/progress/3.1.1...progress/3.1.2) (2026-12-04)
+
+### Bug Fixes
+
+* add missing node type definitions ([18b56b0](https://github.com/battis/qui-cli/commit/18b56b07e476f5c65d3182f7ab823e9ff73b1b3c))
 ## [3.1.1](https://github.com/battis/qui-cli/compare/progress/3.1.0...progress/3.1.1) (2026-08-01)
 
 ### Bug Fixes
