@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [7.2.0](https://github.com/battis/qui-cli/compare/core/7.1.0...core/7.2.0) (2026-12-04)
+
+### Features
+
+* use jackspeak/min for faster load times ([841aa98](https://github.com/battis/qui-cli/commit/841aa98c22a9afbc2f129127622737b99fec0abf))
+
+### Bug Fixes
+
+* bump dependencies ([2c9339c](https://github.com/battis/qui-cli/commit/2c9339c52490d4b4c08a15c1d98961078f5a7e4b))
 ## [7.1.0](https://github.com/battis/qui-cli/compare/core/7.0.0...core/7.1.0) (2026-08-01)
 
 ### Features
