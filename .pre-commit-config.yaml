@@ -1,10 +1,14 @@
 # https://pre-commit.com/hooks.html
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-yaml
+        exclude: ^pnpm-lock\.yaml$
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+        include: ^pnpm-lock\.yaml$
       - id: check-json
       - id: check-xml
       - id: check-merge-conflict
@@ -13,23 +17,28 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: check-case-conflict
       - id: forbid-submodules
-  - repo: https://github.com/markdownlint/markdownlint
-    rev: v0.12.0
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb # frozen: v0.24.2
     hooks:
-      - id: markdownlint
-        args:
-          - '-r ~MD013'
+      - id: markdownlint-cli2
+        exclude: CHANGELOG\.md
   - repo: https://github.com/digitalpulp/pre-commit-php
-    rev: 1.4.0
+    rev: f9f30f819d34faa2375e7000822efab0ef677200 # frozen: 1.4.0
     hooks:
       - id: php-lint-all
       - id: php-cs-fixer
   - repo: https://github.com/sqlfluff/sqlfluff
-    rev: 3.0.5
+    rev: 0a7c698408dc56e5efcbe37edc1ec23c782c003b # frozen: 4.5.0
     hooks:
       - id: sqlfluff-lint
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
-    rev: v9.23.0
+    rev: 1f1ac45c93d1c2ce36b71330252c489a5f4f2724 # frozen: v9.27.0
     hooks:
       - id: commitlint
         stages: [commit-msg]
+        additional_dependencies:
+          - '@commitlint/config-pnpm-scopes'
+  - repo: https://github.com/sameeramin/pre-commit-hooks.git
+    rev: 4cd0411ec81b23ad2fd3a2f6ecf6c7a1480cfe93 # frozen: v1.0.1
+    hooks:
+      - id: check-console-log

@@ -1,4 +1,4 @@
-name: 'TODO to Issue'
+name: 'Run TODO to Issue'
 on: ['push']
 jobs:
   build:
@@ -8,14 +8,13 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: 'actions/checkout@v4'
+      - uses: 'actions/checkout@v6'
       - name: 'TODO to Issue'
         uses: 'alstr/todo-to-issue-action@v5'
         with:
-          INSERT_ISSUE_URLS: true
-          AUTO_ASSIGN: true
-          CLOSE_ISSUES: true
-          IDENTIFIERS: '[{"name": "TODO", "labels": []}, {"name": "FIXME", "labels": ["bug"]}]'
+          INSERT_ISSUE_URLS: 'true'
+          CLOSE_ISSUES: 'true'
+          AUTO_ASSIGN: 'true'
       - name: Set Git user
         run: |
           git config --global user.name "github-actions[bot]"

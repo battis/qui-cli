@@ -1,5 +1,5 @@
 {
   "path": ".",
   "tag-prefix": "create-plugin/",
-  "releaseCommitMessageFormat": "chore(create-plugin): release @qui-cli/create-plugin@{{currentTag}}"
+  "releaseCommitMessageFormat": "chore: release @qui-cli/create-plugin@{{currentTag}}"
 }

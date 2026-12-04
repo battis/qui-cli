@@ -1,5 +1,5 @@
 {
   "path": ".",
   "tag-prefix": "init/",
-  "releaseCommitMessageFormat": "chore(init): release @qui-cli/init@{{currentTag}}"
+  "releaseCommitMessageFormat": "chore: release @qui-cli/init@{{currentTag}}"
 }
