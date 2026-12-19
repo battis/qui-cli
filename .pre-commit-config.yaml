@@ -8,7 +8,7 @@ repos:
         exclude: ^pnpm-lock\.yaml$
       - id: check-yaml
         args: [--allow-multiple-documents]
-        include: ^pnpm-lock\.yaml$
+        files: ^pnpm-lock\.yaml$
       - id: check-json
       - id: check-xml
       - id: check-merge-conflict

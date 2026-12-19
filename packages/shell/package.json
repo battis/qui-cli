@@ -34,7 +34,7 @@
     "@qui-cli/plugin": "workspace:*",
     "@tsconfig/node-lts": "catalog:prod",
     "@types/node": "catalog:prod",
-    "@types/shelljs": "^0.10.0",
+    "@types/shelljs": "^0.10.1",
     "commit-and-tag-version": "catalog:prod",
     "del-cli": "catalog:prod",
     "npm-run-all": "catalog:prod",
