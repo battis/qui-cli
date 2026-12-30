@@ -1,5 +1,5 @@
-import Chalk from 'chalk';
 import nodePath from 'node:path';
+import Chalk from 'chalk';
 
 // console.log styles
 /** Literal values that don't match other, more specific, categories */
@@ -32,8 +32,15 @@ export const url = Chalk.blue;
  * > style="color:yellow">filename</span></code>
  */
 export function path(value: string, highlight = (v: string) => v) {
+  const filename = nodePath.basename(value);
+  if (!filename) {
+    return url(value);
+  }
+  const start = value.lastIndexOf(filename);
   return url(
-    `${value.indexOf('/') >= 0 ? `${nodePath.dirname(value)}/` : ''}${highlight(nodePath.basename(value))}`
+    value.slice(0, start) +
+      highlight(filename) +
+      value.slice(start + filename.length)
   );
 }
 
