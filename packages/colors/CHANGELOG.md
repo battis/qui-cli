@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.2.7](https://github.com/battis/qui-cli/compare/colors/3.2.6...colors/3.2.7) (2026-12-30)
+
+### Bug Fixes
+
+* **colors:** preserve path separators when highlighting filenames ([9ea8230](https://github.com/battis/qui-cli/commit/9ea823035815f1c788908c75a26b2affefaca2d9)), closes [#124](https://github.com/battis/qui-cli/issues/124)
 ## [3.2.6](https://github.com/battis/qui-cli/compare/colors/3.2.5...colors/3.2.6) (2026-12-04)
 
 ### Bug Fixes
