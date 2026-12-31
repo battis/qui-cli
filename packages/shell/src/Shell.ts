@@ -14,12 +14,11 @@ type CommandLogEntry = {
 export type Configuration = Plugin.Configuration & {
   /**
    * Whether or not to display the commands (rather than just their output) in
-   * the console, defaults to `false`.
+   * the console, defaults to `true`.
    */
   showCommands?: boolean;
   /**
-   * Whether or not to show command output (and, potentially, commands
-   * themselves) in the console, defaults to `true`.
+   * Hide command output in the console. Defaults to `false`.
    */
   silent?: boolean;
   /**
@@ -80,24 +79,69 @@ export function get() {
   return shell;
 }
 
-export function exec(command: string) {
-  let spinner: Ora | undefined = undefined;
+function startCommand(command: string) {
   if (showCommands && silent) {
-    spinner = ora(Colors.command(keywords(command))).start();
+    return ora(Colors.command(keywords(command))).start();
   } else if (showCommands) {
     shell.echo(Colors.command(keywords(command)));
   }
-  const entry: CommandLogEntry = { command };
-  result = shell.exec(command, { silent });
-  if (result.stdout.length) entry.stdout = result.stdout;
-  if (result.stderr.length) entry.stderr = result.stderr;
-  if (logging) {
+}
+
+function finishCommand(
+  command: string,
+  output: shell.ShellString,
+  spinner: Ora | undefined,
+  log: boolean
+) {
+  result = output;
+  if (log) {
+    const entry: CommandLogEntry = { command };
+    if (output.stdout.length) entry.stdout = output.stdout;
+    if (output.stderr.length) entry.stderr = output.stderr;
     Log.debug(entry);
   }
-  if (spinner) {
-    spinner.succeed(Colors.command(keywords(command)));
+  if (output.code === 0) {
+    spinner?.succeed();
+  } else {
+    spinner?.fail();
   }
-  return result;
+  return output;
+}
+
+export function exec(command: string) {
+  const spinner = startCommand(command);
+  return finishCommand(
+    command,
+    shell.exec(command, { silent }),
+    spinner,
+    logging
+  );
+}
+
+/** Stream output as the command runs and resolve with the completed result. */
+export async function execAsync(command: string): Promise<shell.ShellString> {
+  if (!command) {
+    throw new Error('A shell command is required');
+  }
+  const spinner = startCommand(command);
+  const log = logging;
+  try {
+    const output = await new Promise<shell.ShellString>((resolve, reject) => {
+      const child = shell.exec(command, { silent }, (code, stdout, stderr) => {
+        // ShellJS can pass a Node error code instead of a process exit status.
+        if (typeof code !== 'number') {
+          reject(new Error(String(code)));
+          return;
+        }
+        resolve(Object.assign(shell.ShellString(stdout), { code, stderr }));
+      });
+      child.once('error', reject);
+    });
+    return finishCommand(command, output, spinner, log);
+  } catch (error) {
+    spinner?.fail();
+    throw error;
+  }
 }
 
 /** @deprecated Use configure() */
