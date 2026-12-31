@@ -24,13 +24,13 @@ import { Shell } from '@qui-cli/shell';
 import { Core } from '@qui-cli/core';
 
 // configure Shell
-Root.configure({ showCommands: true });
+Shell.configure({ showCommands: true });
 
 // load user-provided command-line arguments
 await Core.run();
 
 // use Shell
-Shell.exec('echo "hello world"');
+await Shell.execAsync('echo "hello world"');
 ```
 
 ## Configuration
@@ -44,11 +44,11 @@ export type Configuration = Plugin.Configuration & {
 
 ### `showCommands`
 
-Whether or not to display the commands (rather than just their output) in the console, defaults to `false`.
+Display the command itself in the console. Defaults to `true`.
 
 ### `silent`
 
-Whether or not to show command output (and, potentially, commands themselves) in the console, defaults to `true`.
+Hide command output in the console. Defaults to `false`.
 
 ## Options
 
@@ -68,13 +68,26 @@ import { Shell } from '@qui-cli/shell';
 
 Returns the actual [shelljs](https://www.npmjs.com/package/shelljs) object.
 
-### `Shell.exec(command, { silent }): shelljs.ShellString`
+### `Shell.exec(command): shelljs.ShellString`
 
-Execute an arbitrary `command` in the shell, optionally overriding the current `silent` setting.
+Run a command synchronously and return its result.
 
-### `Shell.getPreviousResult(): shelljs.ShellString`
+### `Shell.execAsync(command): Promise<shelljs.ShellString>`
 
-Get the result of the most-recently executed command.
+Run a command without blocking the event loop. The command's standard output and standard error
+stream to the terminal as they arrive unless `silent` is enabled. In either mode, the promise
+resolves with the captured `stdout`, `stderr` and exit `code`, including nonzero exit codes.
+
+```ts
+const build = await Shell.execAsync('npm run build');
+if (build.code !== 0) {
+  process.exitCode = build.code;
+}
+```
+
+### `Shell.getPreviousResult(): shelljs.ShellString | undefined`
+
+Get the result of the last command to finish, or `undefined` if none has finished yet.
 
 ### `Shell.isSilent(): boolean`
 
